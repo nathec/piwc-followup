@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIWC Tema — Multi-Soul Follow-Up Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F4; --surface:#FFFFFF; --ink:#1C2B2A; --muted:#566664; --line:#C9D4D2;
+  --accent:#0F5C5A; --accent-ink:#FFFFFF; --warn:#8A4B00; --warn-bg:#FFF4E0; --err:#B3261E;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A19; --surface:#1A2524; --ink:#E6EEEC; --muted:#9DB0AD; --line:#2F4240;
+    --accent:#5FC2BD; --accent-ink:#0B1A19; --warn:#F2C57C; --warn-bg:#2B2213; --err:#F2B8B5; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A19; --surface:#1A2524; --ink:#E6EEEC; --muted:#9DB0AD; --line:#2F4240;
+  --accent:#5FC2BD; --accent-ink:#0B1A19; --warn:#F2C57C; --warn-bg:#2B2213; --err:#F2B8B5; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:700px;margin:0 auto;padding:28px 18px 60px}
+h1{font:600 clamp(26px,5vw,34px)/1.15 "Fraunces",Georgia,serif;margin:0 0 10px}
+.intro{color:var(--muted);margin:0 0 14px}
+.notice{background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 14px;border-radius:4px;font-size:14px;margin-bottom:24px}
+h2{font:600 20px "Fraunces",Georgia,serif;margin:28px 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px}
+.q{font-weight:600;display:block;margin:0 0 2px;padding:0}
+.req::after{content:" *";color:var(--err)}
+.hint{font-size:14px;color:var(--muted);margin:0 0 8px}
+select,input[type=date],input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+.opt{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.other-text{display:none;margin-top:6px}
+.field{margin-bottom:14px}
+details.soul{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+details.soul>summary{cursor:pointer;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;gap:10px;list-style:none}
+details.soul>summary::-webkit-details-marker{display:none}
+details.soul>summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
+details.soul[open]>summary::after{content:"\2212"}
+.tag{font-weight:400;font-size:14px;color:var(--muted)}
+.tag.used{color:var(--accent);font-weight:600}
+.body{padding:0 18px 8px;border-top:1px solid var(--line);padding-top:14px}
+.err{color:var(--err);font-size:14px;margin:4px 0 10px;display:none}
+select:focus,input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button{font:inherit;font-weight:600;border-radius:6px;padding:11px 22px;cursor:pointer;border:1px solid var(--accent)}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.ghost{background:transparent;color:var(--accent)}
+#result{display:none;margin-top:28px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:880px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);color:var(--muted);font-weight:600;white-space:nowrap}
+.status{margin:10px 0;font-size:14px;color:var(--muted)}
+.sample{font-size:13px;color:var(--muted);margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <h1>PIWC Tema — Soul-Winning Follow-Up Report</h1>
+  <p class="intro">One submission per deacon. Enter your name and the reporting date once, then complete a SOUL block for each person you followed up. Leave unused blocks blank.</p>
+  <div class="notice">Do not put sensitive personal or counselling information in notes. Refer urgent welfare or safeguarding concerns privately to church leadership.</div>
+
+  <form id="f" novalidate>
+    <h2>Reporting details</h2>
+    <div class="card">
+      <div class="field">
+        <label class="q req" for="deacon">Reporting Deacon</label>
+        <select id="deacon"><option value="">Choose your name</option></select>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label class="q req" for="rdate">Reporting Date</label>
+        <input type="date" id="rdate">
+      </div>
+    </div>
+
+    <h2>Souls followed up</h2>
+    <p class="hint">Open a block, choose the soul, and answer the questions. Unused blocks are ignored.</p>
+    <div id="blocks"></div>
+
+    <div class="actions">
+      <button type="submit" class="primary">Preview report</button>
+      <button type="button" class="ghost" id="reset">Clear form</button>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite" tabindex="-1">
+    <h2>Follow-Up Log preview</h2>
+    <p class="hint">This is a sample page. Nothing has been sent or saved. Each filled SOUL block becomes one row, in the same columns as the central tracker.</p>
+    <div class="scroll"><table id="tbl"></table></div>
+    <div class="status" id="status"></div>
+    <div class="actions" style="margin-top:8px"><button type="button" class="primary" id="copy">Copy rows as CSV</button></div>
+  </section>
+
+  <p class="sample">Sample template. Replace the placeholder deacons and souls (the two lists at the top of the script) with your approved lists.</p>
+</main>
+
+<script>
+// ---- EDIT THESE LISTS ----------------------------------------------
+var NUM_SOULS = 10;
+var DEACONS = ['Deacon 1','Deacon 2','Deacon 3'];
+var SOULS = [
+  {id:'S001', name:'Name of Soul 1'},
+  {id:'S002', name:'Name of Soul 2'},
+  {id:'S003', name:'Name of Soul 3'},
+  {id:'S004', name:'Name of Soul 4'}
+];
+// ---------------------------------------------------------------------
+var METHODS = ['Phone call','WhatsApp message/call','Physical visit','At church'];
+var STATUSES = ['Contact attempted','Contacted','Visitation arranged','Follow-up ongoing','Unable to reach','Completed'];
+var LEAD = ['No','Yes \u2014 leadership review requested'];
+var HEADERS = ['Submission ID','Reporting Deacon','Reporting Date','Soul ID','Name of Soul','Date of Follow-Up','Follow-Up Method','Follow-Up Status','Next Follow-Up Date','Leadership Support Required?','Follow-Up Notes'];
+
+var f = document.getElementById('f'), blocks = document.getElementById('blocks');
+var lastRows = [];
+
+function opt(v){ var o=document.createElement('option'); o.value=v; o.textContent=v; return o; }
+DEACONS.forEach(function(d){ document.getElementById('deacon').appendChild(opt(d)); });
+
+function radios(n, key, list, other){
+  var h='';
+  list.forEach(function(v){
+    h+='<label class="opt"><input type="radio" name="'+key+n+'" value="'+v+'"> '+v+'</label>';
+  });
+  if(other){
+    h+='<label class="opt"><input type="radio" name="'+key+n+'" value="Other"> Other</label>'+
+       '<input type="text" class="other-text" id="other'+n+'" placeholder="Describe the method" aria-label="Other method for soul '+n+'">';
+  }
+  return h;
+}
+
+for(var n=1;n<=NUM_SOULS;n++){
+  var d=document.createElement('details'); d.className='soul'; d.id='blk'+n;
+  d.innerHTML=
+    '<summary><span>SOUL '+n+'</span><span class="tag" id="tag'+n+'">Unused</span></summary>'+
+    '<div class="body">'+
+    '<p class="hint">If you select a soul here, complete the remaining questions in this block. If unused, leave it blank.</p>'+
+    '<div class="field"><label class="q" for="soul'+n+'">Soul (ID \u2014 Name)</label><select id="soul'+n+'" data-n="'+n+'"><option value="">None (unused)</option></select></div>'+
+    '<div class="field"><label class="q" for="date'+n+'">Date of Follow-Up</label><p class="hint">Date the call, message or visit actually took place.</p><input type="date" id="date'+n+'"></div>'+
+    '<fieldset><legend class="q">Follow-Up Method</legend>'+radios(n,'method',METHODS,true)+'</fieldset>'+
+    '<fieldset><legend class="q">Follow-Up Status</legend>'+radios(n,'status',STATUSES,false)+'</fieldset>'+
+    '<div class="field"><label class="q" for="next'+n+'">Next Follow-Up Date</label><p class="hint">Leave blank if no next date has been agreed.</p><input type="date" id="next'+n+'"></div>'+
+    '<fieldset><legend class="q">Leadership Support Required?</legend>'+radios(n,'lead',LEAD,false)+'</fieldset>'+
+    '<div class="field"><label class="q" for="notes'+n+'">Follow-Up Notes</label><p class="hint">Brief factual update only. No sensitive personal or counselling information.</p><textarea id="notes'+n+'"></textarea></div>'+
+    '<div class="err" id="err'+n+'"></div>'+
+    '</div>';
+  blocks.appendChild(d);
+  var sel=d.querySelector('select');
+  SOULS.forEach(function(s){ sel.appendChild(opt(s.id+' \u2014 '+s.name)); });
+}
+
+function checked(name){ var r=f.querySelector('input[name="'+name+'"]:checked'); return r?r.value:''; }
+
+f.addEventListener('change',function(e){
+  var t=e.target, m=/(\d+)$/.exec(t.name||t.id||'');
+  for(var i=1;i<=NUM_SOULS;i++){
+    var on=document.getElementById('soul'+i).value!=='';
+    var tag=document.getElementById('tag'+i);
+    tag.textContent=on?document.getElementById('soul'+i).value.split(' \u2014 ')[0]:'Unused';
+    tag.className='tag'+(on?' used':'');
+    var other=checked('method'+i)==='Other', ot=document.getElementById('other'+i);
+    ot.style.display=other?'block':'none'; if(!other) ot.value='';
+  }
+});
+
+function csv(rows){
+  function q(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+  return [HEADERS].concat(rows).map(function(r){return r.map(q).join(',');}).join('\n');
+}
+
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var deacon=document.getElementById('deacon').value, rdate=document.getElementById('rdate').value;
+  var problems=[], rows=[], firstBad=null;
+  if(!deacon) problems.push('Choose the Reporting Deacon.');
+  if(!rdate) problems.push('Enter the Reporting Date.');
+  var subId='SUB-'+(rdate||'sample').replace(/-/g,'')+'-sample';
+
+  for(var n=1;n<=NUM_SOULS;n++){
+    var err=document.getElementById('err'+n); err.style.display='none'; err.textContent='';
+    var soul=document.getElementById('soul'+n).value; if(!soul) continue;
+    var date=document.getElementById('date'+n).value, method=checked('method'+n), status=checked('status'+n), lead=checked('lead'+n);
+    var miss=[]; if(!date)miss.push('date'); if(!method)miss.push('method'); if(!status)miss.push('status'); if(!lead)miss.push('leadership support');
+    if(miss.length){
+      err.textContent='SOUL '+n+': still needs '+miss.join(', ')+'.'; err.style.display='block';
+      document.getElementById('blk'+n).open=true; if(!firstBad) firstBad=n; problems.push('SOUL '+n+' is incomplete.'); continue;
+    }
+    if(method==='Other'&&document.getElementById('other'+n).value.trim()) method='Other: '+document.getElementById('other'+n).value.trim();
+    var cut=soul.indexOf(' \u2014 ');
+    rows.push([subId,deacon,rdate,soul.slice(0,cut),soul.slice(cut+3),date,method,status,document.getElementById('next'+n).value,lead,document.getElementById('notes'+n).value]);
+  }
+  if(!problems.length && !rows.length) problems.push('Fill in at least one SOUL block.');
+
+  var res=document.getElementById('result'), tbl=document.getElementById('tbl'), st=document.getElementById('status');
+  tbl.innerHTML=''; lastRows=problems.length?[]:rows;
+  if(problems.length){
+    st.textContent='Fix this before the report is ready: '+problems.join(' ');
+    document.getElementById('copy').style.display='none';
+  }else{
+    var thead=tbl.createTHead().insertRow(); HEADERS.forEach(function(h){var c=document.createElement('th');c.textContent=h;thead.appendChild(c);});
+    var tb=tbl.createTBody();
+    rows.forEach(function(r){var tr=tb.insertRow(); r.forEach(function(v){tr.insertCell().textContent=v;});});
+    st.textContent=rows.length+' soul report'+(rows.length===1?'':'s')+' from one submission by '+deacon+'.';
+    document.getElementById('copy').style.display='inline-block';
+  }
+  res.style.display='block'; res.focus(); res.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+document.getElementById('copy').addEventListener('click',function(){
+  var btn=this, text=csv(lastRows);
+  function ok(){ btn.textContent='Copied'; setTimeout(function(){btn.textContent='Copy rows as CSV';},1800); }
+  try{
+    navigator.clipboard.writeText(text).then(ok,function(){ fallback(); });
+  }catch(e){ fallback(); }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); ok(); }catch(e){ btn.textContent='Copy not available'; }
+    document.body.removeChild(ta);
+  }
+});
+
+document.getElementById('reset').addEventListener('click',function(){
+  f.reset(); f.dispatchEvent(new Event('change'));
+  for(var n=1;n<=NUM_SOULS;n++){ document.getElementById('blk'+n).open=false; document.getElementById('err'+n).style.display='none'; }
+  document.getElementById('result').style.display='none';
+});
+</script>
+</body>
+</html>
